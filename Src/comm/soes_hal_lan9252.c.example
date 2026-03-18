@@ -1,0 +1,22 @@
+/**
+ * @file soes_hal_lan9252.c.example
+ * @brief SOES HAL - ESC_read/ESC_write for LAN9252.
+ *
+ * Rename to soes_hal_lan9252.c and add to build when integrating SOES.
+ * SOES expects these symbols; implement via lan9252_read/write.
+ */
+
+#include "comm/lan9252.h"
+#include <string.h>
+
+void ESC_read(uint16_t address, void *buf, uint16_t len)
+{
+    if (!buf) return;
+    lan9252_read(address, (uint8_t *)buf, len);
+}
+
+void ESC_write(uint16_t address, void *buf, uint16_t len)
+{
+    if (!buf) return;
+    lan9252_write(address, (const uint8_t *)buf, len);
+}
